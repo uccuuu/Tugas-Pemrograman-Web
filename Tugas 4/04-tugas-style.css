@@ -101,5 +101,99 @@ a {
 
 .page-shell {
   width: min(1180px, calc(100% - 32px));
-  margin: 28px auto;
+  margin: 28px auto 42px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.sidebar {
+  padding: 20px;
+}
+
+.panel__header {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--blue);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel h2,
+.right-card h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.portal-info {
+  padding: 16px 0;
+  display: grid;
+  gap: 14px;
+}
+
+.portal-info__item {
+  display: grid;
+  gap: 2px;
+}
+
+.portal-info__label {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.portal-info__item strong {
+  font-size: 0.95rem;
+}
+
+.portal-info__item small {
+  color: var(--muted);
+}
+
+.sidebar-section {
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-section h3 {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+}
+
+.sidebar-section a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  color: #445063;
+  font-size: 0.86rem;
+  border-bottom: 1px dashed #e4e8ef;
+}
+
+.sidebar-section a:last-child {
+  border-bottom: 0;
+}
+
+.sidebar-section a span {
+  min-width: 26px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #eef3fb;
+  color: var(--navy);
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
 }
