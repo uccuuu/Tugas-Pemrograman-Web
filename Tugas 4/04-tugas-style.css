@@ -80,6 +80,25 @@ a {
   color: #c9d7ea;
 }
 
+.site-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-nav__link {
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #d7e2f1;
+  font-size: 0.92rem;
+}
+
+.site-nav__link:hover,
+.site-nav__link--active {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
 .page-shell {
   width: min(1180px, calc(100% - 32px));
   margin: 28px auto;
