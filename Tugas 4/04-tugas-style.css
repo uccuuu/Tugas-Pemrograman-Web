@@ -27,6 +27,59 @@ a {
   text-decoration: none;
 }
 
+.site-header {
+  background: var(--navy);
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-header__inner {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 18px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+}
+
+.site-brand:hover {
+  color: #fff;
+}
+
+.site-brand__mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.site-brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.site-brand__text strong {
+  font-size: 1.02rem;
+}
+
+.site-brand__text small {
+  margin-top: 3px;
+  color: #c9d7ea;
+}
+
 .page-shell {
   width: min(1180px, calc(100% - 32px));
   margin: 28px auto;
