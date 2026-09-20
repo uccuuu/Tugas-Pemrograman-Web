@@ -225,3 +225,40 @@ a {
   margin: 10px 0 0;
   color: var(--muted);
 }
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.summary-card {
+  min-height: 150px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.summary-card__label {
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.summary-card__value {
+  display: block;
+  margin: 10px 0 4px;
+  color: var(--navy);
+  font-size: 2.3rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.summary-card__value--text {
+  font-size: 1.7rem;
+}
+
+.summary-card small {
+  color: var(--muted);
+}
