@@ -9,6 +9,25 @@ session_start();
 if (!isset($_SESSION['balance'])) {
     $_SESSION['balance'] = 0.0;
 }
+
+$message = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $type = (string) ($_POST['type'] ?? '');
+    $amount = (float) ($_POST['amount'] ?? 0);
+
+    $transaction = new Transaction(
+        bin2hex(random_bytes(8)),
+        $type,
+        $amount
+    );
+
+    if ($transaction->process()) {
+        $message = 'Transaksi berhasil diproses.';
+    } else {
+        $message = 'Transaksi gagal diproses.';
+    }
+}
 ?>
 <!doctype html>
 <html lang="id">
@@ -25,6 +44,10 @@ if (!isset($_SESSION['balance'])) {
             Saldo saat ini:
             Rp<?= number_format((float) $_SESSION['balance'], 2, ',', '.') ?>
         </p>
+
+        <?php if ($message !== ''): ?>
+            <p><?= $message ?></p>
+        <?php endif; ?>
 
         <form method="post">
             <div>
