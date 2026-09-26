@@ -73,6 +73,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+function e(string $value): string
+{
+    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+}
 ?>
 <!doctype html>
 <html lang="id">
@@ -87,17 +92,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <p>
             Saldo saat ini:
-            Rp<?= number_format((float) $_SESSION['balance'], 2, ',', '.') ?>
+            Rp<?= e(number_format((float) $_SESSION['balance'], 2, ',', '.')) ?>
         </p>
 
         <?php if ($message !== ''): ?>
-            <p><?= $message ?></p>
+            <p><?= e($message) ?></p>
         <?php endif; ?>
 
         <?php if ($errors !== []): ?>
             <ul>
                 <?php foreach ($errors as $error): ?>
-                    <li><?= $error ?></li>
+                    <li><?= e($error) ?></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>
@@ -106,7 +111,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input
                 type="hidden"
                 name="csrf_token"
-                value="<?= $_SESSION['csrf_token'] ?>"
+                value="<?= e($_SESSION['csrf_token']) ?>"
             >
 
             <div>
@@ -149,10 +154,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <tbody>
                     <?php foreach ($_SESSION['transactions'] as $item): ?>
                         <tr>
-                            <td><?= $item['id'] ?></td>
-                            <td><?= $item['type'] ?></td>
+                            <td><?= e((string) $item['id']) ?></td>
+                            <td><?= e((string) $item['type']) ?></td>
                             <td>
-                                Rp<?= number_format((float) $item['amount'], 2, ',', '.') ?>
+                                Rp<?= e(number_format((float) $item['amount'], 2, ',', '.')) ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>
