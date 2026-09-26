@@ -132,6 +132,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <button type="submit">Proses Transaksi</button>
         </form>
+
+        <h2>Riwayat Transaksi</h2>
+
+        <?php if ($_SESSION['transactions'] === []): ?>
+            <p>Belum ada transaksi.</p>
+        <?php else: ?>
+            <table border="1" cellpadding="8" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Jenis</th>
+                        <th>Jumlah</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($_SESSION['transactions'] as $item): ?>
+                        <tr>
+                            <td><?= $item['id'] ?></td>
+                            <td><?= $item['type'] ?></td>
+                            <td>
+                                Rp<?= number_format((float) $item['amount'], 2, ',', '.') ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
     </main>
 </body>
 </html>
