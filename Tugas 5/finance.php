@@ -10,22 +10,43 @@ if (!isset($_SESSION['balance'])) {
     $_SESSION['balance'] = 0.0;
 }
 
+$errors = [];
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $type = (string) ($_POST['type'] ?? '');
-    $amount = (float) ($_POST['amount'] ?? 0);
+    $typeInput = trim((string) ($_POST['type'] ?? ''));
+    $amountInput = trim((string) ($_POST['amount'] ?? ''));
 
-    $transaction = new Transaction(
-        bin2hex(random_bytes(8)),
-        $type,
-        $amount
-    );
+    $type = match ($typeInput) {
+        'deposit' => 'deposit',
+        'withdraw' => 'withdraw',
+        default => null,
+    };
 
-    if ($transaction->process()) {
-        $message = 'Transaksi berhasil diproses.';
-    } else {
-        $message = 'Transaksi gagal diproses.';
+    if ($type === null) {
+        $errors[] = 'Jenis transaksi tidak valid.';
+    }
+
+    if (
+        $amountInput === '' ||
+        filter_var($amountInput, FILTER_VALIDATE_FLOAT) === false ||
+        (float) $amountInput <= 0
+    ) {
+        $errors[] = 'Jumlah transaksi harus berupa angka desimal positif.';
+    }
+
+    if ($errors === [] && $type !== null) {
+        $transaction = new Transaction(
+            bin2hex(random_bytes(8)),
+            $type,
+            (float) $amountInput
+        );
+
+        if ($transaction->process()) {
+            $message = 'Transaksi berhasil diproses.';
+        } else {
+            $errors[] = 'Saldo tidak mencukupi untuk melakukan penarikan.';
+        }
     }
 }
 ?>
@@ -47,6 +68,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <?php if ($message !== ''): ?>
             <p><?= $message ?></p>
+        <?php endif; ?>
+
+        <?php if ($errors !== []): ?>
+            <ul>
+                <?php foreach ($errors as $error): ?>
+                    <li><?= $error ?></li>
+                <?php endforeach; ?>
+            </ul>
         <?php endif; ?>
 
         <form method="post">
