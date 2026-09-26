@@ -115,7 +115,8 @@ function e(string $value): string
             >
 
             <div>
-                <label for="type">Jenis Transaksi</label>
+                <label for="type">Jenis Transaksi</label><br>
+
                 <select id="type" name="type" required>
                     <option value="">Pilih transaksi</option>
                     <option value="deposit">Deposit</option>
@@ -123,8 +124,11 @@ function e(string $value): string
                 </select>
             </div>
 
+            <br>
+
             <div>
-                <label for="amount">Jumlah</label>
+                <label for="amount">Jumlah</label><br>
+
                 <input
                     type="number"
                     id="amount"
@@ -134,6 +138,10 @@ function e(string $value): string
                     required
                 >
             </div>
+
+            <br>
+
+
 
             <button type="submit">Proses Transaksi</button>
         </form>
