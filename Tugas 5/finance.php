@@ -25,6 +25,31 @@ if (!isset($_SESSION['balance'])) {
             Saldo saat ini:
             Rp<?= number_format((float) $_SESSION['balance'], 2, ',', '.') ?>
         </p>
+
+        <form method="post">
+            <div>
+                <label for="type">Jenis Transaksi</label>
+                <select id="type" name="type" required>
+                    <option value="">Pilih transaksi</option>
+                    <option value="deposit">Deposit</option>
+                    <option value="withdraw">Penarikan</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="amount">Jumlah</label>
+                <input
+                    type="number"
+                    id="amount"
+                    name="amount"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+            </div>
+
+            <button type="submit">Proses Transaksi</button>
+        </form>
     </main>
 </body>
 </html>
