@@ -141,8 +141,6 @@ function e(string $value): string
 
             <br>
 
-
-
             <button type="submit">Proses Transaksi</button>
         </form>
 
