@@ -10,6 +10,10 @@ if (!isset($_SESSION['balance'])) {
     $_SESSION['balance'] = 0.0;
 }
 
+if (!isset($_SESSION['transactions'])) {
+    $_SESSION['transactions'] = [];
+}
+
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -56,6 +60,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         );
 
         if ($transaction->process()) {
+            $_SESSION['transactions'][] = [
+                'id' => $transaction->getId(),
+                'type' => $transaction->getType(),
+                'amount' => $transaction->getAmount(),
+            ];
+
             $message = 'Transaksi berhasil diproses.';
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         } else {
