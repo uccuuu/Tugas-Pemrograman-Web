@@ -10,10 +10,23 @@ if (!isset($_SESSION['balance'])) {
     $_SESSION['balance'] = 0.0;
 }
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 $errors = [];
 $message = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $postToken = $_POST['csrf_token'] ?? '';
+
+    if (
+        !is_string($postToken) ||
+        !hash_equals($_SESSION['csrf_token'], $postToken)
+    ) {
+        die('Kesalahan Keamanan: Token CSRF tidak cocok.');
+    }
+
     $typeInput = trim((string) ($_POST['type'] ?? ''));
     $amountInput = trim((string) ($_POST['amount'] ?? ''));
 
@@ -44,6 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($transaction->process()) {
             $message = 'Transaksi berhasil diproses.';
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         } else {
             $errors[] = 'Saldo tidak mencukupi untuk melakukan penarikan.';
         }
@@ -79,6 +93,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="post">
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= $_SESSION['csrf_token'] ?>"
+            >
+
             <div>
                 <label for="type">Jenis Transaksi</label>
                 <select id="type" name="type" required>
