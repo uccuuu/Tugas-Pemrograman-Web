@@ -71,3 +71,14 @@ Atribut yang dimiliki:
 - `tanggal_kembali`
 - `kondisi_pengembalian`
 - `denda`
+
+### Relasi Antarentitas
+
+Hubungan antarentitas pada sistem ini adalah:
+
+- Satu mahasiswa dapat melakukan beberapa transaksi peminjaman.
+- Satu transaksi peminjaman hanya dimiliki oleh satu mahasiswa.
+- Satu penerbit dapat menerbitkan beberapa buku.
+- Satu buku memiliki satu penerbit.
+- Satu transaksi peminjaman dapat berisi beberapa buku.
+- Satu buku dapat dipinjam pada transaksi yang berbeda.
