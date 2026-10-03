@@ -82,3 +82,56 @@ Hubungan antarentitas pada sistem ini adalah:
 - Satu buku memiliki satu penerbit.
 - Satu transaksi peminjaman dapat berisi beberapa buku.
 - Satu buku dapat dipinjam pada transaksi yang berbeda.
+
+## 2. Identifikasi Primary Key dan Foreign Key
+
+### Mahasiswa
+
+| Atribut | Key | Keterangan |
+| --- | --- | --- |
+| nim | PK | Nomor induk mahasiswa |
+| nama | - | Nama mahasiswa |
+| program_studi | - | Program studi mahasiswa |
+| email | - | Email mahasiswa |
+| no_hp | - | Nomor HP mahasiswa |
+
+### Penerbit
+
+| Atribut | Key | Keterangan |
+| --- | --- | --- |
+| id_penerbit | PK | ID penerbit |
+| nama_penerbit | - | Nama penerbit |
+| alamat | - | Alamat penerbit |
+| no_telepon | - | Nomor telepon penerbit |
+
+### Buku
+
+| Atribut | Key | Keterangan |
+| --- | --- | --- |
+| id_buku | PK | ID buku |
+| isbn | - | ISBN buku |
+| judul | - | Judul buku |
+| tahun_terbit | - | Tahun terbit |
+| stok | - | Jumlah stok |
+| id_penerbit | FK | Mengacu ke tabel Penerbit |
+
+### Peminjaman
+
+| Atribut | Key | Keterangan |
+| --- | --- | --- |
+| id_peminjaman | PK | ID transaksi |
+| nim | FK | Mengacu ke tabel Mahasiswa |
+| tanggal_pinjam | - | Tanggal peminjaman |
+| tanggal_jatuh_tempo | - | Batas pengembalian |
+| status | - | Status peminjaman |
+
+### Detail Peminjaman
+
+| Atribut | Key | Keterangan |
+| --- | --- | --- |
+| id_detail | PK | ID detail |
+| id_peminjaman | FK | Mengacu ke tabel Peminjaman |
+| id_buku | FK | Mengacu ke tabel Buku |
+| tanggal_kembali | - | Tanggal pengembalian |
+| kondisi_pengembalian | - | Kondisi buku saat kembali |
+| denda | - | Denda jika ada |
