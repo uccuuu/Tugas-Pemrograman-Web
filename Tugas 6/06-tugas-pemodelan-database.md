@@ -135,3 +135,18 @@ Hubungan antarentitas pada sistem ini adalah:
 | tanggal_kembali | - | Tanggal pengembalian |
 | kondisi_pengembalian | - | Kondisi buku saat kembali |
 | denda | - | Denda jika ada |
+
+## 3. Normalisasi Database
+
+Normalisasi dilakukan untuk mengurangi data yang berulang dan memisahkan data sesuai dengan ketergantungannya.
+
+### UNF
+
+Pada bentuk awal, data buku yang dipinjam masih dapat disimpan lebih dari satu dalam satu kolom.
+
+| ID Peminjaman | NIM | Nama Mahasiswa | Prodi | Tanggal Pinjam | Buku yang Dipinjam |
+| --- | --- | --- | --- | --- | --- |
+| P001 | D121241077 | Muh. Yusuf Ma'ruf | Teknik Informatika | 2026-09-30 | B001 - Basis Data, B002 - Pemrograman Web |
+| P002 | D121241020 | Andi Saputra | Teknik Informatika | 2026-09-30 | B003 - Sistem Operasi |
+
+Pada tabel tersebut kolom `Buku yang Dipinjam` masih memiliki lebih dari satu nilai. Karena itu bentuk ini belum memenuhi 1NF.
