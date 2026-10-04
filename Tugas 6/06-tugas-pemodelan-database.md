@@ -320,3 +320,32 @@ erDiagram
         decimal denda
     }
 ```
+
+## 6. Relasi Tabel
+
+```text
+MAHASISWA
+    |
+    | 1
+    |
+    +------------< N
+               PEMINJAMAN
+                    |
+                    | 1
+                    |
+                    +------------< N
+                         DETAIL_PEMINJAMAN
+                              |
+                              | N
+                              |
+                              >------------ 1
+                                         BUKU
+                                          |
+                                          | N
+                                          |
+                                          >------------ 1
+                                                   PENERBIT
+```
+
+## 6. Relasi Tabel
+
