@@ -150,3 +150,21 @@ Pada bentuk awal, data buku yang dipinjam masih dapat disimpan lebih dari satu d
 | P002 | D121241020 | Andi Saputra | Teknik Informatika | 2026-09-30 | B003 - Sistem Operasi |
 
 Pada tabel tersebut kolom `Buku yang Dipinjam` masih memiliki lebih dari satu nilai. Karena itu bentuk ini belum memenuhi 1NF.
+
+### 1NF
+
+Pada 1NF setiap kolom harus berisi satu nilai. Buku yang sebelumnya berada dalam satu kolom dipisahkan menjadi baris yang berbeda.
+
+| ID Peminjaman | ID Buku | NIM | Nama Mahasiswa | Prodi | Tanggal Pinjam | ISBN | Judul | ID Penerbit | Nama Penerbit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| P001 | B001 | D121241077 | Muh. Yusuf Ma'ruf | Teknik Informatika | 2026-09-30 | 978001 | Basis Data | PN01 | Informatika Press |
+| P001 | B002 | D121241077 | Muh. Yusuf Ma'ruf | Teknik Informatika | 2026-09-30 | 978002 | Pemrograman Web | PN02 | Teknologi Media |
+| P002 | B003 | D121241020 | Andi Saputra | Teknik Informatika | 2026-09-30 | 978003 | Sistem Operasi | PN01 | Informatika Press |
+
+Pada bentuk ini kombinasi `id_peminjaman` dan `id_buku` dapat digunakan sebagai kunci.
+
+Masih terdapat ketergantungan sebagian, misalnya:
+
+```text
+id_peminjaman -> nim, tanggal_pinjam
+id_buku -> isbn, judul, id_penerbit
