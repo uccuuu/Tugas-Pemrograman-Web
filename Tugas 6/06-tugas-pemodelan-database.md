@@ -270,3 +270,53 @@ Foreign Key:
 
 buku.id_penerbit -> penerbit.id_penerbit
 
+## 5. Visualisasi ERD
+
+```mermaid
+erDiagram
+    MAHASISWA ||--o{ PEMINJAMAN : melakukan
+    PENERBIT ||--o{ BUKU : menerbitkan
+    PEMINJAMAN ||--|{ DETAIL_PEMINJAMAN : memiliki
+    BUKU ||--o{ DETAIL_PEMINJAMAN : dipinjam
+
+    MAHASISWA {
+        varchar nim PK
+        varchar nama
+        varchar program_studi
+        varchar email
+        varchar no_hp
+    }
+
+    PENERBIT {
+        int id_penerbit PK
+        varchar nama_penerbit
+        varchar alamat
+        varchar no_telepon
+    }
+
+    BUKU {
+        int id_buku PK
+        varchar isbn
+        varchar judul
+        year tahun_terbit
+        int stok
+        int id_penerbit FK
+    }
+
+    PEMINJAMAN {
+        int id_peminjaman PK
+        varchar nim FK
+        date tanggal_pinjam
+        date tanggal_jatuh_tempo
+        varchar status
+    }
+
+    DETAIL_PEMINJAMAN {
+        int id_detail PK
+        int id_peminjaman FK
+        int id_buku FK
+        date tanggal_kembali
+        varchar kondisi_pengembalian
+        decimal denda
+    }
+```
