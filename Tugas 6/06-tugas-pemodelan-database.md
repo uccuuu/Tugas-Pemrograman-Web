@@ -163,6 +163,13 @@ Pada 1NF setiap kolom harus berisi satu nilai. Buku yang sebelumnya berada dalam
 
 Pada bentuk ini kombinasi `id_peminjaman` dan `id_buku` dapat digunakan sebagai kunci.
 
+Masih terdapat ketergantungan sebagian, misalnya:
+
+```text
+id_peminjaman -> nim, tanggal_pinjam
+id_buku -> isbn, judul, id_penerbit 
+```
+
 ### 2NF
 
 Pada 2NF, atribut yang hanya bergantung pada sebagian dari kunci dipisahkan ke tabel masing-masing.
@@ -192,12 +199,21 @@ Pada 2NF, atribut yang hanya bergantung pada sebagian dari kunci dipisahkan ke t
 
 Pada tahap ini ketergantungan sebagian sudah dipisahkan.
 
+Masih terdapat ketergantungan transitif, contohnya:
+
+```text
+id_peminjaman -> nim -> nama, program_studi
+
+id_buku -> id_penerbit -> nama_penerbit
+```
+
 ### 3NF
 
 Pada 3NF, data yang masih memiliki ketergantungan transitif dipisahkan menjadi tabel tersendiri.
 
 Hasil akhirnya adalah:
 
+```text
 MAHASISWA
 nim (PK)
 nama
@@ -232,7 +248,8 @@ id_peminjaman (FK)
 id_buku (FK)
 tanggal_kembali
 kondisi_pengembalian
-denda 
+denda
+```
 
 ## 4. Rancangan Tabel Akhir
 
@@ -268,7 +285,9 @@ denda
 
 Foreign Key:
 
+```text
 buku.id_penerbit -> penerbit.id_penerbit
+```
 
 ## 5. Visualisasi ERD
 
@@ -346,6 +365,3 @@ MAHASISWA
                                           >------------ 1
                                                    PENERBIT
 ```
-
-## 6. Relasi Tabel
-
