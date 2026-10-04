@@ -233,3 +233,40 @@ id_buku (FK)
 tanggal_kembali
 kondisi_pengembalian
 denda 
+
+## 4. Rancangan Tabel Akhir
+
+### Tabel `mahasiswa`
+
+| Kolom | Tipe Data | Constraint | Keterangan |
+| --- | --- | --- | --- |
+| nim | VARCHAR(15) | PRIMARY KEY | Nomor induk mahasiswa |
+| nama | VARCHAR(100) | NOT NULL | Nama mahasiswa |
+| program_studi | VARCHAR(100) | NOT NULL | Program studi |
+| email | VARCHAR(100) | UNIQUE, NOT NULL | Email mahasiswa |
+| no_hp | VARCHAR(20) | NULL | Nomor HP |
+
+### Tabel `penerbit`
+
+| Kolom | Tipe Data | Constraint | Keterangan |
+| --- | --- | --- | --- |
+| id_penerbit | INT | PRIMARY KEY, AUTO_INCREMENT | ID penerbit |
+| nama_penerbit | VARCHAR(100) | NOT NULL | Nama penerbit |
+| alamat | VARCHAR(255) | NULL | Alamat penerbit |
+| no_telepon | VARCHAR(20) | NULL | Nomor telepon |
+
+### Tabel `buku`
+
+| Kolom | Tipe Data | Constraint | Keterangan |
+| --- | --- | --- | --- |
+| id_buku | INT | PRIMARY KEY, AUTO_INCREMENT | ID buku |
+| isbn | VARCHAR(20) | UNIQUE, NOT NULL | ISBN buku |
+| judul | VARCHAR(200) | NOT NULL | Judul buku |
+| tahun_terbit | YEAR | NOT NULL | Tahun terbit |
+| stok | INT | NOT NULL | Jumlah stok |
+| id_penerbit | INT | FOREIGN KEY, NOT NULL | Referensi penerbit |
+
+Foreign Key:
+
+buku.id_penerbit -> penerbit.id_penerbit
+
