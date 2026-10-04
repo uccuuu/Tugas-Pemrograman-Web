@@ -192,3 +192,44 @@ Pada 2NF, atribut yang hanya bergantung pada sebagian dari kunci dipisahkan ke t
 
 Pada tahap ini ketergantungan sebagian sudah dipisahkan.
 
+### 3NF
+
+Pada 3NF, data yang masih memiliki ketergantungan transitif dipisahkan menjadi tabel tersendiri.
+
+Hasil akhirnya adalah:
+
+MAHASISWA
+nim (PK)
+nama
+program_studi
+email
+no_hp
+
+PENERBIT
+id_penerbit (PK)
+nama_penerbit
+alamat
+no_telepon
+
+BUKU
+id_buku (PK)
+isbn
+judul
+tahun_terbit
+stok
+id_penerbit (FK)
+
+PEMINJAMAN
+id_peminjaman (PK)
+nim (FK)
+tanggal_pinjam
+tanggal_jatuh_tempo
+status
+
+DETAIL_PEMINJAMAN
+id_detail (PK)
+id_peminjaman (FK)
+id_buku (FK)
+tanggal_kembali
+kondisi_pengembalian
+denda 
