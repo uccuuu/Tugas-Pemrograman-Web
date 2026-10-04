@@ -163,8 +163,32 @@ Pada 1NF setiap kolom harus berisi satu nilai. Buku yang sebelumnya berada dalam
 
 Pada bentuk ini kombinasi `id_peminjaman` dan `id_buku` dapat digunakan sebagai kunci.
 
-Masih terdapat ketergantungan sebagian, misalnya:
+### 2NF
 
-```text
-id_peminjaman -> nim, tanggal_pinjam
-id_buku -> isbn, judul, id_penerbit
+Pada 2NF, atribut yang hanya bergantung pada sebagian dari kunci dipisahkan ke tabel masing-masing.
+
+#### Peminjaman
+
+| ID Peminjaman | NIM | Nama Mahasiswa | Prodi | Tanggal Pinjam | Tanggal Jatuh Tempo |
+| --- | --- | --- | --- | --- | --- |
+| P001 | D121241077 | Muh. Yusuf Ma'ruf | Teknik Informatika | 2026-09-30 | 2026-10-07 |
+| P002 | D121241020 | Andi Saputra | Teknik Informatika | 2026-09-30 | 2026-10-07 |
+
+#### Buku
+
+| ID Buku | ISBN | Judul | ID Penerbit | Nama Penerbit |
+| --- | --- | --- | --- | --- |
+| B001 | 978001 | Basis Data | PN01 | Informatika Press |
+| B002 | 978002 | Pemrograman Web | PN02 | Teknologi Media |
+| B003 | 978003 | Sistem Operasi | PN01 | Informatika Press |
+
+#### Detail Peminjaman
+
+| ID Peminjaman | ID Buku | Tanggal Kembali | Denda |
+| --- | --- | --- | ---: |
+| P001 | B001 | 2026-10-05 | 0 |
+| P001 | B002 | 2026-10-05 | 0 |
+| P002 | B003 | NULL | 0 |
+
+Pada tahap ini ketergantungan sebagian sudah dipisahkan.
+
