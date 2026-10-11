@@ -175,6 +175,46 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
 
     </form>
 
+    <h2>Daftar Pesan</h2>
+
+    <?php if (empty($daftarPesan)): ?>
+
+        <p>Belum ada pesan.</p>
+
+    <?php else: ?>
+
+        <table border="1">
+
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nama</th>
+                    <th>Email</th>
+                    <th>Pesan</th>
+                    <th>Tanggal Kirim</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <?php foreach ($daftarPesan as $index => $data): ?>
+
+                    <tr>
+                        <td><?= $index + 1 ?></td>
+                        <td><?= e($data['nama']) ?></td>
+                        <td><?= e($data['email']) ?></td>
+                        <td><?= e($data['pesan']) ?></td>
+                        <td><?= e($data['tanggal_kirim']) ?></td>
+                    </tr>
+
+                <?php endforeach; ?>
+
+            </tbody>
+
+        </table>
+
+    <?php endif; ?>
+
 </body>
 
 </html>
