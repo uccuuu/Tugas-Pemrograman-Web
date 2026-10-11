@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+session_start();
+
 require_once __DIR__ . '/src/GuestBook.php';
 
 $host = 'localhost';
@@ -44,6 +46,10 @@ try {
 
 $guestBook = new GuestBook($pdo);
 
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
 $errors = [];
 $nama = '';
 $email = '';
@@ -53,6 +59,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama = trim($_POST['nama'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $pesan = trim($_POST['pesan'] ?? '');
+    $csrfToken = $_POST['csrf_token'] ?? '';
+
+    if (
+        $csrfToken === '' ||
+        !hash_equals($_SESSION['csrf_token'], $csrfToken)
+    ) {
+        $errors[] = 'Token CSRF tidak valid.';
+    }
 
     if ($nama === '') {
         $errors[] = 'Nama tidak boleh kosong.';
@@ -68,6 +82,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (empty($errors)) {
         $guestBook->tambahPesan($nama, $email, $pesan);
+
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
         $nama = '';
         $email = '';
@@ -104,8 +120,16 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
     <?php endif; ?>
 
     <form method="post">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="<?= $_SESSION['csrf_token'] ?>"
+        >
+
         <div>
             <label for="nama">Nama</label>
+
             <input
                 type="text"
                 id="nama"
@@ -117,6 +141,7 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
 
         <div>
             <label for="email">Email</label>
+
             <input
                 type="email"
                 id="email"
@@ -128,6 +153,7 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
 
         <div>
             <label for="pesan">Pesan</label>
+
             <textarea
                 id="pesan"
                 name="pesan"
@@ -137,6 +163,7 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
         </div>
 
         <button type="submit">Kirim Pesan</button>
+
     </form>
 
 </body>
