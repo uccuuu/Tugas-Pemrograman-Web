@@ -43,6 +43,38 @@ try {
 }
 
 $guestBook = new GuestBook($pdo);
+
+$errors = [];
+$nama = '';
+$email = '';
+$pesan = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nama = trim($_POST['nama'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $pesan = trim($_POST['pesan'] ?? '');
+
+    if ($nama === '') {
+        $errors[] = 'Nama tidak boleh kosong.';
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'Format email tidak valid.';
+    }
+
+    if (mb_strlen($pesan) < 5) {
+        $errors[] = 'Pesan minimal lima karakter.';
+    }
+
+    if (empty($errors)) {
+        $guestBook->tambahPesan($nama, $email, $pesan);
+
+        $nama = '';
+        $email = '';
+        $pesan = '';
+    }
+}
+
 $daftarPesan = $guestBook->ambilSemuaPesan();
 
 ?>
@@ -61,20 +93,47 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
 
     <h1>Buku Tamu Perpustakaan</h1>
 
+    <?php if (!empty($errors)): ?>
+
+        <ul>
+            <?php foreach ($errors as $error): ?>
+                <li><?= $error ?></li>
+            <?php endforeach; ?>
+        </ul>
+
+    <?php endif; ?>
+
     <form method="post">
         <div>
             <label for="nama">Nama</label>
-            <input type="text" id="nama" name="nama">
+            <input
+                type="text"
+                id="nama"
+                name="nama"
+                value="<?= $nama ?>"
+                required
+            >
         </div>
 
         <div>
             <label for="email">Email</label>
-            <input type="email" id="email" name="email">
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="<?= $email ?>"
+                required
+            >
         </div>
 
         <div>
             <label for="pesan">Pesan</label>
-            <textarea id="pesan" name="pesan"></textarea>
+            <textarea
+                id="pesan"
+                name="pesan"
+                minlength="5"
+                required
+            ><?= $pesan ?></textarea>
         </div>
 
         <button type="submit">Kirim Pesan</button>
