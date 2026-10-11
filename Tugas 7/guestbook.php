@@ -43,6 +43,7 @@ try {
 }
 
 $guestBook = new GuestBook($pdo);
+$daftarPesan = $guestBook->ambilSemuaPesan();
 
 ?>
 
