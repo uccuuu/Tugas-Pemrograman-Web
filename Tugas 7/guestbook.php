@@ -61,6 +61,25 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
 
     <h1>Buku Tamu Perpustakaan</h1>
 
+    <form method="post">
+        <div>
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" name="nama">
+        </div>
+
+        <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email">
+        </div>
+
+        <div>
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="pesan"></textarea>
+        </div>
+
+        <button type="submit">Kirim Pesan</button>
+    </form>
+
 </body>
 
 </html>
