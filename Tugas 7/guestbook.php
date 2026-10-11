@@ -90,15 +90,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (empty($errors)) {
-        $guestBook->tambahPesan($nama, $email, $pesan);
+        $guestBook->tambahPesan(
+            $nama,
+            $email,
+            $pesan
+        );
 
+        $_SESSION['success'] = 'Pesan berhasil dikirim.';
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 
-        $nama = '';
-        $email = '';
-        $pesan = '';
+        header('Location: guestbook.php');
+        exit;
     }
 }
+
+$success = $_SESSION['success'] ?? '';
+unset($_SESSION['success']);
 
 $daftarPesan = $guestBook->ambilSemuaPesan();
 
@@ -108,113 +115,292 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
 <html lang="id">
 
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>Buku Tamu Perpustakaan</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 8px;
+        }
+
+        h1 {
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 4px;
+            background-color: #333333;
+            color: #ffffff;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #555555;
+        }
+
+        .success {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 4px;
+            background-color: #d4edda;
+        }
+
+        .error {
+            margin-bottom: 15px;
+            padding: 12px;
+            border-radius: 4px;
+            background-color: #f8d7da;
+        }
+
+        .error ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .daftar-pesan {
+            margin-top: 40px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #dddddd;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: #f0f0f0;
+        }
+
+        .pesan {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+    </style>
+
 </head>
 
 <body>
 
-    <h1>Buku Tamu Perpustakaan</h1>
+    <div class="container">
 
-    <?php if (!empty($errors)): ?>
+        <h1>Buku Tamu Perpustakaan</h1>
 
-        <ul>
-            <?php foreach ($errors as $error): ?>
-                <li><?= e($error) ?></li>
-            <?php endforeach; ?>
-        </ul>
+        <?php if ($success !== ''): ?>
 
-    <?php endif; ?>
+            <div class="success">
+                <?= e($success) ?>
+            </div>
 
-    <form method="post">
+        <?php endif; ?>
 
-        <input
-            type="hidden"
-            name="csrf_token"
-            value="<?= e($_SESSION['csrf_token']) ?>"
-        >
+        <?php if (!empty($errors)): ?>
 
-        <div>
-            <label for="nama">Nama</label>
+            <div class="error">
+
+                <ul>
+
+                    <?php foreach ($errors as $error): ?>
+
+                        <li>
+                            <?= e($error) ?>
+                        </li>
+
+                    <?php endforeach; ?>
+
+                </ul>
+
+            </div>
+
+        <?php endif; ?>
+
+        <form method="post">
 
             <input
-                type="text"
-                id="nama"
-                name="nama"
-                value="<?= e($nama) ?>"
-                required
+                type="hidden"
+                name="csrf_token"
+                value="<?= e($_SESSION['csrf_token']) ?>"
             >
+
+            <div class="form-group">
+
+                <label for="nama">
+                    Nama
+                </label>
+
+                <input
+                    type="text"
+                    id="nama"
+                    name="nama"
+                    value="<?= e($nama) ?>"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value="<?= e($email) ?>"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="pesan">
+                    Pesan
+                </label>
+
+                <textarea
+                    id="pesan"
+                    name="pesan"
+                    minlength="5"
+                    required
+                ><?= e($pesan) ?></textarea>
+
+            </div>
+
+            <button type="submit">
+                Kirim Pesan
+            </button>
+
+        </form>
+
+        <div class="daftar-pesan">
+
+            <h2>Daftar Pesan</h2>
+
+            <?php if (empty($daftarPesan)): ?>
+
+                <p>Belum ada pesan.</p>
+
+            <?php else: ?>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama</th>
+                            <th>Email</th>
+                            <th>Pesan</th>
+                            <th>Tanggal Kirim</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <?php foreach ($daftarPesan as $index => $data): ?>
+
+                            <tr>
+
+                                <td>
+                                    <?= $index + 1 ?>
+                                </td>
+
+                                <td>
+                                    <?= e($data['nama']) ?>
+                                </td>
+
+                                <td>
+                                    <?= e($data['email']) ?>
+                                </td>
+
+                                <td class="pesan">
+                                    <?= e($data['pesan']) ?>
+                                </td>
+
+                                <td>
+                                    <?= e($data['tanggal_kirim']) ?>
+                                </td>
+
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    </tbody>
+
+                </table>
+
+            <?php endif; ?>
+
         </div>
 
-        <div>
-            <label for="email">Email</label>
-
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="<?= e($email) ?>"
-                required
-            >
-        </div>
-
-        <div>
-            <label for="pesan">Pesan</label>
-
-            <textarea
-                id="pesan"
-                name="pesan"
-                minlength="5"
-                required
-            ><?= e($pesan) ?></textarea>
-        </div>
-
-        <button type="submit">Kirim Pesan</button>
-
-    </form>
-
-    <h2>Daftar Pesan</h2>
-
-    <?php if (empty($daftarPesan)): ?>
-
-        <p>Belum ada pesan.</p>
-
-    <?php else: ?>
-
-        <table border="1">
-
-            <thead>
-                <tr>
-                    <th>No.</th>
-                    <th>Nama</th>
-                    <th>Email</th>
-                    <th>Pesan</th>
-                    <th>Tanggal Kirim</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <?php foreach ($daftarPesan as $index => $data): ?>
-
-                    <tr>
-                        <td><?= $index + 1 ?></td>
-                        <td><?= e($data['nama']) ?></td>
-                        <td><?= e($data['email']) ?></td>
-                        <td><?= e($data['pesan']) ?></td>
-                        <td><?= e($data['tanggal_kirim']) ?></td>
-                    </tr>
-
-                <?php endforeach; ?>
-
-            </tbody>
-
-        </table>
-
-    <?php endif; ?>
+    </div>
 
 </body>
-
 </html>
