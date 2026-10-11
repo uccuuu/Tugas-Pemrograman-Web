@@ -42,6 +42,8 @@ try {
     die('Koneksi database gagal.');
 }
 
+$guestBook = new GuestBook($pdo);
+
 ?>
 
 <!DOCTYPE html>
