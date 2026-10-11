@@ -55,6 +55,15 @@ $nama = '';
 $email = '';
 $pesan = '';
 
+function e(string $value): string
+{
+    return htmlspecialchars(
+        $value,
+        ENT_QUOTES | ENT_SUBSTITUTE,
+        'UTF-8'
+    );
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nama = trim($_POST['nama'] ?? '');
     $email = trim($_POST['email'] ?? '');
@@ -113,7 +122,7 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
 
         <ul>
             <?php foreach ($errors as $error): ?>
-                <li><?= $error ?></li>
+                <li><?= e($error) ?></li>
             <?php endforeach; ?>
         </ul>
 
@@ -124,7 +133,7 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
         <input
             type="hidden"
             name="csrf_token"
-            value="<?= $_SESSION['csrf_token'] ?>"
+            value="<?= e($_SESSION['csrf_token']) ?>"
         >
 
         <div>
@@ -134,7 +143,7 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
                 type="text"
                 id="nama"
                 name="nama"
-                value="<?= $nama ?>"
+                value="<?= e($nama) ?>"
                 required
             >
         </div>
@@ -146,7 +155,7 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
                 type="email"
                 id="email"
                 name="email"
-                value="<?= $email ?>"
+                value="<?= e($email) ?>"
                 required
             >
         </div>
@@ -159,7 +168,7 @@ $daftarPesan = $guestBook->ambilSemuaPesan();
                 name="pesan"
                 minlength="5"
                 required
-            ><?= $pesan ?></textarea>
+            ><?= e($pesan) ?></textarea>
         </div>
 
         <button type="submit">Kirim Pesan</button>
